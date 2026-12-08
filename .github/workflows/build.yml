@@ -42,7 +42,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/runpod-comfyui-krea2-lite
+          images: ghcr.io/${{ github.repository_owner }}/krea2-lite-k3nt3l
           tags: |
             type=raw,value=latest
             type=sha,format=long
@@ -64,7 +64,7 @@ jobs:
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/runpod-comfyui-krea2-lite"
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/krea2-lite-k3nt3l"
           echo "$image@$DIGEST" >> "$GITHUB_STEP_SUMMARY"
           docker buildx imagetools inspect --raw "$image@$DIGEST" > /tmp/index.json
           arch=$(jq -er '.manifests[]|select(.platform.architecture=="amd64" and .platform.os=="linux")|.digest' /tmp/index.json)
